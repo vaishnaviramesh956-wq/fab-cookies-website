@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - Fab Cookies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="cookie-icon">F</div>
+            <h1>FAB COOKIES</h1>
+        </div>
+        <div class="nav-links">
+            <a href="head.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="showPopup('welcome')">Register</a>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+        </div>
+    </nav>
+
+    <section class="contact" style="opacity:1; transform:none;">
+        <h2>Contact Us 📧</h2>
+        <p class="subtitle">We'd love to hear from you!</p>
+        <form action="process.php" method="POST" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit" class="submit-btn">Send Message 🍪</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="cookie-icon-footer">F</div>
+                    <h2>FAB COOKIES</h2>
+                </div>
+                <p>Fresh ideas. Sweet designs. We bake the best web experiences for you.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="head.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 info@fabcookies.com</p>
+                <p>📞 +91 98765 43210</p>
+                <p>📍 Salem, Tamil Nadu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fab Cookies. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="popup-overlay" id="popup">
+        <div class="popup-box">
+            <div class="pop-icon" id="popIcon">🍪</div>
+            <h3 id="popTitle">Title</h3>
+            <p id="popMsg">Message</p>
+            <button class="popup-close" onclick="closePopup()">OK 👍</button>
+        </div>
+    </div>
+
+    <script>
+        function showPopup(type) {
+            const popups = {
+                welcome: { icon: '🎉', title: 'Welcome!', msg: 'Thanks for joining Fab Cookies!' }
+            };
+            const p = popups[type];
+            document.getElementById('popIcon').innerText = p.icon;
+            document.getElementById('popTitle').innerText = p.title;
+            document.getElementById('popMsg').innerText = p.msg;
+            document.getElementById('popup').classList.add('show');
+        }
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
